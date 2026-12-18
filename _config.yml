@@ -6,6 +6,7 @@ baseurl: ""
 url: ""
 twitter_username: scaryrawr
 github_username: scaryrawr
+linkedin_username: mike-wallio-05b53a32
 
 theme: minima
 plugins:
