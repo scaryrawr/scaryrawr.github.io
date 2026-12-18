@@ -1,0 +1,8 @@
+# Markdown lint config for this Jekyll blog.
+# Run locally with:  bundle exec mdl _posts about.md
+#
+# Rule selection and per-rule parameters live in .mdlstyle.rb (see the comments
+# there for why each rule is excluded or tuned). Front matter is ignored so the
+# --- YAML block (Jekyll metadata) is not linted as markdown.
+ignore_front_matter true
+style './.mdlstyle.rb'

@@ -22,14 +22,14 @@ Some _slight_... hackery. So... one thing that I want too is to have a _slight_ 
 
 ```JSON
 [
-	"Code",
-	"Code - Insiders",
-	"Org.gnome.Nautilus",
-	"Caprine",
-	"Gedit",
-	"Com.github.kmwallio.thiefmd",
-	"Sublime_text",
-	"Mattermost"
+    "Code",
+    "Code - Insiders",
+    "Org.gnome.Nautilus",
+    "Caprine",
+    "Gedit",
+    "Com.github.kmwallio.thiefmd",
+    "Sublime_text",
+    "Mattermost"
 ]
 ```
 

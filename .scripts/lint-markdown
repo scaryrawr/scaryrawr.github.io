@@ -1,0 +1,48 @@
+#!/usr/bin/env ruby
+# Shared entry point for local checks, CI, and the staged-content commit hook.
+require "open3"
+
+Dir.chdir(File.expand_path("..", __dir__))
+
+unless ARGV.empty? || ARGV == ["--staged"]
+  warn "Usage: ruby .scripts/lint-markdown [--staged]"
+  exit 2
+end
+
+if ARGV.empty?
+  exec "bundle", "exec", "mdl", "_posts", "about.md"
+end
+
+paths, error, status = Open3.capture3(
+  "git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"
+)
+unless status.success?
+  warn error
+  exit status.exitstatus
+end
+
+files = paths.split("\0").select do |path|
+  path == "about.md" || path.match?(%r{\A_posts/.*\.(?:md|markdown)\z})
+end
+
+failed = false
+files.each do |path|
+  source, error, status = Open3.capture3("git", "show", ":#{path}")
+  unless status.success?
+    warn error
+    failed = true
+    next
+  end
+
+  output, error, status = Open3.capture3(
+    "bundle", "exec", "mdl", "-", stdin_data: source
+  )
+  print output.gsub("(stdin)", path)
+  warn error unless error.empty?
+  failed = true unless status.success?
+end
+
+if failed
+  warn "Markdown lint failed. Fix the findings and stage the changes again."
+  exit 1
+end

@@ -83,16 +83,18 @@ won't have the [powerline fonts](https://github.com/powerline/fonts) already ins
 The latest version can always be found [here](https://github.com/scaryrawr/vimrc/blob/master/install.ps1).
 
 First we copy over the vimrc to the correct location, as well as ignore files for ag.
-{% highlight powershell %}
+
+```powershell
 Copy-Item -Path vimrc -Destination "$HOME/.vimrc"
 Copy-Item -Path ignore -Destination "$HOME/.agignore"
 Copy-Item -Path ignore -Destination "\$HOME/.ignore"
-{% endhighlight %}
+```
 
 Then we go through the vimrc and install or update plugins, as you can see, it assumes
 that the plugins we be Plugin 'github/repo', (maybe I should update it to support other
 plugin providers...)
-{% highlight powershell %}
+
+```powershell
 \$regex = "^\s\*Plugin\s+'(.+)'"
 
 Get-Content -Path "$HOME/.vimrc" | Where-Object { $_ -match \$regex } | ForEach-Object {
@@ -109,10 +111,11 @@ Get-Content -Path "$HOME/.vimrc" | Where-Object { $_ -match \$regex } | ForEach-
     }
 
 }
-{% endhighlight %}
+```
 
 We also check if YouCompleteMe was installed and we're flagged to build it.
-{% highlight powershell %}
+
+```powershell
 $ycmDir = "$HOME/.vim/bundle/YouCompleteMe"
 if ($BuildYouCompleteMe -And (Test-Path -Path $ycmDir)) {
 Set-Location -Path \$ycmDir
@@ -123,10 +126,11 @@ Set-Location -Path \$ycmDir
     python ./install.py --all
 
 }
-{% endhighlight %}
+```
 
 If we're flagged to install fonts we'll also install those:
-{% highlight powershell %}
+
+```powershell
 if (\$Fonts) {
 git clone https://github.com/powerline/fonts.git --depth=1
 Set-Location -Path ./fonts
@@ -136,7 +140,7 @@ Set-Location -Path ./fonts
     Remove-Item -Recurse -Force fonts
 
 }
-{% endhighlight %}
+```
 
 ## Finished Setup
 

@@ -5,7 +5,7 @@ categories: [linux, pipewire, manjaro, sway]
 date: 2021-01-01 11:15:53
 ---
 
-# Screen Sharing in sway
+## Screen Sharing in sway
 
 I kept seeing things for folks getting sway+pipewire+chromium-ozone, etc for screen
 sharing to work.

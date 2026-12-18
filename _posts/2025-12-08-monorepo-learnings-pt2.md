@@ -7,7 +7,7 @@ date: 2025-12-08
 
 This is an further learnings from trying to improve on things from my previous post [Monorepo Tools Learnings]({% post_url 2025-02-25-monorepo-tools %}).
 
-# The Problem with Caching
+## The Problem with Caching
 
 In the previous post, I was trying to improve `yarn workspaces info` by caching results. `yarn workspaces info | jq` ended up taking roughly ~4 seconds in a very large monorepo.
 
@@ -19,7 +19,7 @@ As I dug into speeding up a more stable cache... It hit me. Do I even need the a
 
 Back to the post.
 
-# Solution: Don't cache
+## Solution: Don't cache
 
 I realized... I don't really care about the full accuracy for my monorepo tools, I just want completions/fzf for package names in a reasonable time with a file preview. I was already using `git grep` to glob all the package paths for hashing. So I started thinking about timing different options (can I just run it... with no cache?). We really need just a package name and path.
 
@@ -80,7 +80,7 @@ Executed in  700.08 millis    fish           external
 
 The monorepo I'm testing on has ~3,500 packages.
 
-# Conclusion?
+## Conclusion?
 
 It's just interesting, how we can get much faster results where we can avoid trying to cache and also... avoid querying with `yarn workspaces` 🤣.
 

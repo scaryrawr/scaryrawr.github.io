@@ -18,6 +18,12 @@ group :jekyll_plugins do
   gem "jekyll-feed", "~> 0.12"
 end
 
+# Markdown linting. Dev-only tool: not a Jekyll plugin and not used to build
+# or publish the site, so it lives in :development and never affects Pages.
+group :development do
+  gem "mdl", "~> 0.18"
+end
+
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.
 platforms :mingw, :x64_mingw, :mswin, :jruby do

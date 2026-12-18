@@ -11,7 +11,20 @@ bundle exec jekyll build   # Build site to _site/
 bundle exec jekyll serve --liveriveload  # Dev server (port 4000)
 ```
 
-No linting or test suite — this is a content blog.
+Markdown linting uses the Bundler-managed `mdl` gem:
+
+```bash
+ruby .scripts/lint-markdown             # All blog Markdown (_posts/ + about.md)
+ruby .scripts/lint-markdown --staged    # Staged blog content only
+git config core.hooksPath .githooks     # Enable the pre-commit hook per clone
+```
+
+Run `bundle install` when setting up a new clone. GitHub Actions runs the full
+Markdown check on pushes and pull requests; the local hook checks staged file
+contents without modifying or staging anything. Rules live in `.mdlstyle.rb`,
+loaded by `.mdlrc`. Line length, heading punctuation, inline HTML, and standalone
+emphasis are intentionally allowed. Ordered lists use sequential numbering.
+There is no test suite.
 
 ## Architecture
 
