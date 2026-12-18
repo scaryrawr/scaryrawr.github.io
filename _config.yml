@@ -19,6 +19,7 @@ permalink: /:title/
 exclude:
   - AGENTS.md
   - CLAUDE.md
+  - new-post
 
 # Serving
 port: 4000

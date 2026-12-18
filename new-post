@@ -1,0 +1,35 @@
+#!/usr/bin/env ruby
+
+require "yaml"
+
+def prompt(label)
+  print label
+  $stdout.flush
+  input = $stdin.gets
+  abort "Cancelled; no post created." unless input
+  input.strip
+end
+
+title = prompt("Title: ")
+abort "Title cannot be empty." if title.empty?
+
+slug = title.downcase.gsub(/[^\p{Alnum}]+/, "-").sub(/\A-/, "").sub(/-\z/, "")
+abort "Title must contain at least one letter or number." if slug.empty?
+
+categories = prompt("Categories (comma-separated): ").split(",").map(&:strip).reject(&:empty?).uniq
+now = Time.now
+path = File.join(__dir__, "_posts", "#{now.strftime('%Y-%m-%d')}-#{slug}.md")
+frontmatter = YAML.dump(
+  "layout" => "post",
+  "title" => title,
+  "categories" => categories,
+  "date" => now.strftime("%Y-%m-%d %H:%M:%S %z")
+)
+
+begin
+  File.write(path, "#{frontmatter}---\n\n", mode: "wx")
+rescue Errno::EEXIST
+  abort "Post already exists: #{path}"
+end
+
+puts "Created #{path}"
