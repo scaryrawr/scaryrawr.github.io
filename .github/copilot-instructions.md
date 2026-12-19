@@ -21,5 +21,5 @@ When asked to create a new blog post:
 
 ## Dev Container
 
-- The devcontainer uses the `noble` base image with Ruby 3.4.4 and GitHub CLI.
+- The Fedora devcontainer bakes in Ruby from `.ruby-version` using ruby-build; no rbenv or Nix is needed.
 - Jekyll commands should always be prefixed with `bundle exec`.

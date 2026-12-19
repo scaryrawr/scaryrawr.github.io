@@ -1,15 +1,15 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
 {
-  "name": "Ubuntu",
-  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "image": "mcr.microsoft.com/devcontainers/base:noble",
+  "name": "ScaryRawr Blog (Fedora)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {},
-    "ghcr.io/devcontainers/features/ruby:2": {
-      "version": "3.4.4"
-    },
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/sshd:1": {}
-  }
+    "ghcr.io/scaryrawr/dev-feats/sshd:1": {},
+    "ghcr.io/scaryrawr/dev-feats/rex:3": {}
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [4000],
+  "postCreateCommand": "git config --global --add safe.directory \"${containerWorkspaceFolder}\" && bundle config set --local path vendor/bundle && BUNDLE_FROZEN=true bundle install"
 }
