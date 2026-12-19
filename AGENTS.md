@@ -79,8 +79,9 @@ date: YYYY-MM-DD
 
 ## Development Environment
 
-- **Ruby 3.4.4** (see `.ruby-version`)
-- **Devcontainer**: `mcr.microsoft.com/devcontainers/base:noble` with Ruby and GitHub CLI features.
+- **Ruby 3.4.4** (see `.ruby-version`).
+- **Devcontainer**: Fedora 45 with Ruby compiled at image-build time using pinned ruby-build, SSH, and Rex.
+- See `.devcontainer/README.md` for setup and toolchain updates.
 - Run all Jekyll commands via `bundle exec` to respect the Gemfile lock.
 
 ## Safety
